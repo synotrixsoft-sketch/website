@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synotrixsoft — Software, Finance & AI Engineering</title>
+<meta name="description" content="Synotrixsoft delivers website development & hosting, digital finance, auditing, and AI-based data pipelines from Bengaluru, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c1a17;
+    --ink-soft:#3a4a45;
+    --paper:#f4f1ea;
+    --paper-2:#ebe6db;
+    --emerald:#0f6b54;
+    --emerald-deep:#0a4a3a;
+    --gold:#c9a24b;
+    --line:rgba(12,26,23,.12);
+    --display:'Fraunces',Georgia,serif;
+    --body:'Outfit',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:inherit;text-decoration:none}
+
+  /* grain + atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(244,241,234,.78);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s,background .3s;
+  }
+  header.scrolled{border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:1.32rem;letter-spacing:-.01em}
+  .logo .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--emerald),var(--emerald-deep));
+    display:grid;place-items:center;color:var(--paper);font-size:.95rem;font-weight:700;
+    box-shadow:0 6px 18px rgba(15,107,84,.32);
+  }
+  .logo b{color:var(--emerald)}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{font-size:.93rem;font-weight:500;color:var(--ink-soft);transition:color .2s;position:relative}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--gold);transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    background:var(--ink);color:var(--paper)!important;padding:11px 22px;border-radius:40px;
+    font-weight:500;font-size:.9rem;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,26,23,.25)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:24px;height:2px;background:var(--ink);transition:.3s}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:160px 0 110px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.4}
+  .blob.a{width:520px;height:520px;background:radial-gradient(circle,#1f9c7c,transparent 70%);top:-160px;right:-120px}
+  .blob.b{width:420px;height:420px;background:radial-gradient(circle,#c9a24b,transparent 70%);bottom:-180px;left:-100px;opacity:.28}
+  .hero .wrap{position:relative;z-index:2}
+  .tagline{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid var(--line);
+    border-radius:40px;font-size:.82rem;font-weight:500;color:var(--emerald-deep);
+    background:rgba(255,255,255,.45);margin-bottom:30px;
+  }
+  .tagline .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero h1{
+    font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,4.7rem);
+    line-height:1.04;letter-spacing:-.025em;max-width:14ch;margin-bottom:26px;
+  }
+  .hero h1 em{font-style:italic;color:var(--emerald)}
+  .hero p.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-soft);max-width:54ch;margin-bottom:38px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{padding:15px 30px;border-radius:44px;font-weight:500;font-size:.98rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+  .btn-primary{background:linear-gradient(135deg,var(--emerald),var(--emerald-deep));color:var(--paper);box-shadow:0 12px 30px rgba(15,107,84,.3)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,107,84,.4)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}
+
+  .stats{display:flex;gap:54px;margin-top:74px;flex-wrap:wrap}
+  .stat .num{font-family:var(--display);font-size:2.4rem;font-weight:600;color:var(--emerald-deep);line-height:1}
+  .stat .lbl{font-size:.86rem;color:var(--ink-soft);margin-top:6px}
+
+  /* fade-up animation */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== SECTION SHELL ===== */
+  section{position:relative;z-index:2}
+  .sec-head{max-width:640px;margin-bottom:54px}
+  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.02em;line-height:1.1}
+  .sec-head p{color:var(--ink-soft);margin-top:16px;font-size:1.05rem}
+
+  /* ===== SERVICES ===== */
+  .services{padding:110px 0;background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .svc{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:38px 34px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;position:relative;overflow:hidden;
+  }
+  .svc::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width .4s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(12,26,23,.12);border-color:transparent}
+  .svc:hover::after{width:100%}
+  .svc .ico{width:54px;height:54px;border-radius:13px;background:linear-gradient(135deg,rgba(15,107,84,.12),rgba(201,162,75,.14));display:grid;place-items:center;margin-bottom:22px}
+  .svc .ico svg{width:27px;height:27px;stroke:var(--emerald-deep);fill:none;stroke-width:1.6}
+  .svc h3{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:11px;letter-spacing:-.01em}
+  .svc p{color:var(--ink-soft);font-size:.97rem}
+  .svc ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .svc li{font-size:.78rem;background:var(--paper-2);border:1px solid var(--line);padding:5px 12px;border-radius:30px;color:var(--ink-soft)}
+
+  /* ===== APPROACH ===== */
+  .approach{padding:110px 0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
+  .step{position:relative;padding-top:30px}
+  .step .n{font-family:var(--display);font-size:3rem;font-weight:600;color:var(--paper-2);line-height:.8;position:absolute;top:-8px;left:0;-webkit-text-stroke:1.5px var(--line)}
+  .step h4{font-size:1.12rem;font-weight:600;margin-bottom:9px;position:relative}
+  .step p{font-size:.93rem;color:var(--ink-soft);position:relative}
+
+  /* ===== CONTACT ===== */
+  .contact{padding:110px 0;background:var(--emerald-deep);color:var(--paper);position:relative;overflow:hidden}
+  .contact .blob.c{width:600px;height:600px;background:radial-gradient(circle,#1f9c7c,transparent 70%);opacity:.3;top:-200px;left:-150px}
+  .contact .wrap{position:relative;z-index:2}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .contact .eyebrow{color:var(--gold)}
+  .contact h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+  .contact p.intro{color:rgba(244,241,234,.78);font-size:1.06rem;max-width:46ch;margin-bottom:34px}
+  .contact-mail{
+    display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--emerald-deep);
+    padding:16px 28px;border-radius:44px;font-weight:600;font-size:1.05rem;transition:transform .2s,box-shadow .2s;
+  }
+  .contact-mail:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.3)}
+  .info-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:34px}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .info-row:last-child{border-bottom:none;padding-bottom:0}
+  .info-row:first-child{padding-top:0}
+  .info-row .ic{flex-shrink:0;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+  .info-row .ic svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.7}
+  .info-row .k{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(244,241,234,.6);margin-bottom:4px}
+  .info-row .v{font-size:.97rem;color:var(--paper);line-height:1.5}
+  .info-row .v a:hover{color:var(--gold)}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:rgba(244,241,234,.7);padding:54px 0 34px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-top .logo{color:var(--paper)}
+  .foot-top .logo b{color:var(--gold)}
+  .foot-desc{max-width:38ch;font-size:.92rem;margin-top:14px}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-col h5{color:var(--paper);font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+  .foot-col a,.foot-col p{display:block;font-size:.92rem;margin-bottom:10px;color:rgba(244,241,234,.7);transition:color .2s}
+  .foot-col a:hover{color:var(--gold)}
+  .foot-bottom{padding-top:26px;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .burger{display:flex}
+    .svc-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr);gap:36px}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .stats{gap:34px}
+  }
+  @media(max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+    .hero{padding:130px 0 80px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo"><span class="mark">S</span>Synotrix<b>soft</b></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:sales@synotrixsoft.com" class="nav-cta">Talk to Sales</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><div class="blob a"></div><div class="blob b"></div></div>
+  <div class="wrap">
+    <div class="tagline reveal"><span class="dot"></span>Engineering studio · Bengaluru, India</div>
+    <h1 class="reveal">Software, finance &amp; <em>AI</em> built for what's next.</h1>
+    <p class="lede reveal">Synotrixsoft partners with ambitious teams to ship resilient products — from web platforms and cloud hosting to digital finance, audit assurance, and intelligent data pipelines.</p>
+    <div class="hero-actions reveal">
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+      <a href="#services" class="btn btn-ghost">Explore services</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num">4+</div><div class="lbl">Core practices</div></div>
+      <div class="stat reveal"><div class="num">24/7</div><div class="lbl">Hosting &amp; support</div></div>
+      <div class="stat reveal"><div class="num">100%</div><div class="lbl">Outcome focused</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What we do</div>
+      <h2>A full-stack partner across product, finance &amp; intelligence.</h2>
+      <p>Four connected practices, one accountable team. We design, build, secure, and scale.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 14h5"/></svg></div>
+        <h3>Website Development &amp; Hosting</h3>
+        <p>Fast, accessible, conversion-ready websites and web apps — paired with managed cloud hosting, domains, SSL, and uptime monitoring.</p>
+        <ul><li>Web apps</li><li>Managed hosting</li><li>Domains &amp; SSL</li><li>Performance</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.2c0-1.2 1.1-1.9 2.5-1.9s2.3.7 2.3 1.7c0 2.4-4.8 1.3-4.8 3.9 0 1.1 1.1 1.8 2.5 1.8s2.5-.7 2.5-1.9"/></svg></div>
+        <h3>Digital Finance</h3>
+        <p>Payment integrations, billing systems, reconciliation, and finance tooling that turn complex money flows into clean, reliable software.</p>
+        <ul><li>Payments</li><li>Billing</li><li>Reconciliation</li><li>Dashboards</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></div>
+        <h3>Auditing &amp; Assurance</h3>
+        <p>Independent technical, security, and process audits — clear findings, prioritized risks, and a practical roadmap to compliance and trust.</p>
+        <ul><li>Security audits</li><li>Code review</li><li>Compliance</li><li>Risk reports</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3>AI-Based Data Pipelines</h3>
+        <p>End-to-end data engineering with AI at the core — ingestion, transformation, model integration, and automation that scales with your data.</p>
+        <ul><li>ETL / ELT</li><li>ML integration</li><li>Automation</li><li>Analytics</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How we work</div>
+      <h2>A disciplined path from idea to impact.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h4>Discover</h4><p>We map your goals, constraints, and data — and define what success actually looks like.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4>Design</h4><p>Architecture, interfaces, and safeguards designed for clarity, security, and scale.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4>Build</h4><p>Iterative delivery with transparent progress, rigorous testing, and clean handoffs.</p></div>
+      <div class="step reveal"><div class="n">04</div><h4>Operate</h4><p>Hosting, monitoring, audits, and improvements that keep everything running well.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="blob c"></div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let's build something dependable.</h2>
+        <p class="intro">Tell us about your product, finance system, or data challenge. Our team responds to every enquiry — usually within one business day.</p>
+        <a href="mailto:sales@synotrixsoft.com" class="contact-mail">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          sales@synotrixsoft.com
+        </a>
+      </div>
+      <div class="info-card reveal">
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><div class="k">Office</div><div class="v">Prestige Atlanta, 80 Feet Rd,<br>Koramangala 1A Block, Koramangala 3 Block,<br>Koramangala, Bengaluru, Karnataka 560034</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><div class="k">Email</div><div class="v"><a href="mailto:sales@synotrixsoft.com">sales@synotrixsoft.com</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="k">Hours</div><div class="v">Mon – Sat · 10:00 – 19:00 IST</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo"><span class="mark">S</span>Synotrix<b>soft</b></div>
+        <p class="foot-desc">An engineering studio building software, digital finance, audit, and AI data systems for ambitious teams.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Services</h5>
+          <a href="#services">Web Dev &amp; Hosting</a>
+          <a href="#services">Digital Finance</a>
+          <a href="#services">Auditing</a>
+          <a href="#services">AI Data Pipelines</a>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <a href="#approach">Our Approach</a>
+          <a href="#contact">Contact</a>
+          <a href="mailto:sales@synotrixsoft.com">sales@synotrixsoft.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Synotrixsoft. All rights reserved.</span>
+      <span>Bengaluru, Karnataka, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // header shadow
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10));
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+  // mobile menu
+  const burger=document.getElementById('burger'),links=document.querySelector('.nav-links');
+  burger.addEventListener('click',()=>{
+    const open=links.style.display==='flex';
+    links.style.display=open?'none':'flex';
+    if(!open){Object.assign(links.style,{position:'absolute',top:'72px',left:0,right:0,flexDirection:'column',background:'var(--paper)',padding:'24px 28px',gap:'20px',borderBottom:'1px solid var(--line)'})}
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=880)links.style.display='none'}));
+</script>
+</body>
+</html>
